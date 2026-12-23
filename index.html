@@ -2,7 +2,16 @@
 <html lang="pt-BR" data-theme="dark" class="dark">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0f172a">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Gestão Cump.">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png">
   <title>Painel Gestão Cumprimento de Sentença</title>
   
   <script>
@@ -96,15 +105,39 @@
 
     html {
       font-size: calc(15px * var(--dash-font-scale));
+      max-width: 100%;
+      overflow-x: hidden;
+      height: 100%;
+      height: 100dvh;
     }
 
     body {
       font-family: var(--dash-font-family);
       line-height: var(--dash-line-height);
       letter-spacing: var(--dash-letter-spacing);
+      max-width: 100%;
+      overflow-x: hidden;
+      min-height: 100%;
+      min-height: 100dvh;
+      min-height: -webkit-fill-available;
       transition: background-color 0.2s cubic-bezier(0.4, 0, 0.2, 1),
                   border-color 0.2s cubic-bezier(0.4, 0, 0.2, 1),
                   color 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    #app-container, main, .max-w-7xl {
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    .overflow-x-auto, .table-scroll {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      max-width: 100%;
+    }
+
+    nav[aria-label="Atalhos rápidos"] a {
+      max-width: calc(100vw - 1rem);
     }
 
     /* Modificadores de Acessibilidade */
@@ -239,6 +272,25 @@
     .light-theme input, .light-theme textarea, .light-theme select { background-color: #FFFFFF !important; color: #063C51 !important; border-color: #BCB6AC !important; }
     .light-theme .prod-subtab-btn.active { background-color: #063C51; color: white; border-color: #063C51; }
     .light-theme .prod-subtab-btn { color: #3F708C; border-color: #BCB6AC; }
+    .light-theme #login-screen .text-white,
+    .light-theme #login-screen .text-slate-200,
+    .light-theme #login-screen h2,
+    .light-theme #login-screen #login-tjpb-text {
+      color: #ffffff !important;
+    }
+    .light-theme #login-screen .text-slate-400,
+    .light-theme #login-screen .text-slate-500,
+    .light-theme #login-screen label {
+      color: #cbd5e1 !important;
+    }
+    .light-theme #login-screen input {
+      background-color: rgba(2, 6, 23, 0.8) !important;
+      color: #ffffff !important;
+      border-color: #1e293b !important;
+    }
+    .light-theme #tab-manual .text-slate-300 {
+      color: #063C51 !important;
+    }
 
     /* Scrollbars */
     .custom-scrollbar::-webkit-scrollbar { width: 6px; height: 6px; }
@@ -259,14 +311,98 @@
       #modal-process-list .bg-slate-50 { background-color: white !important; }
       #modal-proc-table-container { max-height: none !important; overflow: visible !important; }
     }
+
+    #login-screen {
+      position: fixed !important;
+      inset: 0;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      align-items: flex-start;
+      padding-top: max(1rem, env(safe-area-inset-top));
+      padding-bottom: max(1rem, env(safe-area-inset-bottom));
+    }
+    @media (min-height: 720px) {
+      #login-screen {
+        align-items: center;
+      }
+    }
+
+    @media (max-width: 1024px) {
+      input:not([type="hidden"]):not([type="file"]):not([type="checkbox"]):not([type="radio"]),
+      select,
+      textarea {
+        font-size: 16px !important;
+      }
+      button,
+      [role="button"],
+      [role="switch"],
+      header a,
+      nav button,
+      a[href^="mailto:"],
+      a[href^="tel:"],
+      a[href*="wa.me"] {
+        display: inline-flex;
+        align-items: center;
+        min-height: 40px;
+        padding-top: 0.2rem;
+        padding-bottom: 0.2rem;
+      }
+      #theme-toggle-btn,
+      header button,
+      #btn-date-toggle,
+      #btn-save-date,
+      #btn-backup-delete,
+      #btn-restore-backup,
+      #btn-export-backup,
+      #btn-share-backup,
+      #btn-clear-screen,
+      .prod-subtab-btn,
+      button[title="Limpar campo"],
+      button[title="Baixar planilha da equipe"] {
+        min-height: 40px;
+        min-width: 40px;
+      }
+    }
+
+    @media (max-width: 767px) {
+      header {
+        flex-wrap: wrap;
+        gap: 0.5rem;
+      }
+      #login-card {
+        padding: 1.25rem;
+        margin-top: 0.5rem;
+        margin-bottom: 0.5rem;
+      }
+      nav.mobile-bottom-nav {
+        padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+      }
+      main#conteudo-principal {
+        padding-bottom: calc(8.5rem + env(safe-area-inset-bottom));
+      }
+      #fab-acessibilidade {
+        right: 0.75rem;
+        left: auto;
+        bottom: calc(6.75rem + env(safe-area-inset-bottom));
+      }
+      #aviso-dados-locais {
+        padding-right: 4.5rem;
+        padding-bottom: 0.5rem;
+      }
+      #toast-container {
+        bottom: calc(6.75rem + env(safe-area-inset-bottom));
+        right: 0.75rem;
+        left: 0.75rem;
+      }
+    }
   </style>
 </head>
 
 <body class="bg-slate-950 text-slate-200 selection:bg-amber-500/30 overflow-hidden h-screen w-full relative">
 
   <nav aria-label="Atalhos rápidos" class="sr-only focus-within:not-sr-only">
-    <a href="#conteudo-principal" class="fixed top-2 left-2 z-[9999] bg-amber-500 text-slate-950 px-4 py-2 rounded-lg font-bold shadow-lg focus:outline-none">Pular para o conteúdo principal</a>
-    <a href="#fab-acessibilidade" class="fixed top-2 left-44 z-[9999] bg-blue-600 text-white px-4 py-2 rounded-lg font-bold shadow-lg focus:outline-none">Pular para Central de Acessibilidade</a>
+    <a href="#conteudo-principal" class="fixed top-2 left-2 z-[9999] bg-amber-500 text-slate-950 px-4 py-2 rounded-lg font-bold shadow-lg focus:outline-none min-h-[40px]">Pular para o conteúdo principal</a>
+    <a href="#fab-acessibilidade" class="fixed top-12 left-2 z-[9999] bg-blue-600 text-white px-4 py-2 rounded-lg font-bold shadow-lg focus:outline-none min-h-[40px]">Pular para Central de Acessibilidade</a>
   </nav>
 
   <svg class="absolute w-0 h-0 pointer-events-none" aria-hidden="true" focusable="false">
@@ -415,7 +551,7 @@
     </aside>
 
     <!-- Navegação Mobile Inferior -->
-    <nav class="md:hidden fixed bottom-0 left-0 right-0 bg-slate-900/95 backdrop-blur-md border-t border-slate-800 flex justify-between items-center p-2 z-50 px-2 shadow-[0_-5px_20px_rgba(0,0,0,0.4)]">
+    <nav class="mobile-bottom-nav md:hidden fixed bottom-0 left-0 right-0 bg-slate-900/95 backdrop-blur-md border-t border-slate-800 flex justify-between items-center p-2 z-50 px-2 shadow-[0_-5px_20px_rgba(0,0,0,0.4)]">
       <button onclick="switchTab('consulta')" id="mobile-tab-consulta" class="flex flex-col items-center gap-1 p-2 w-full rounded-xl text-amber-500">
         <i data-lucide="search" class="w-5 h-5"></i>
         <span class="text-[10px] font-medium">Consulta</span>
@@ -571,7 +707,7 @@
                 </div>
               </div>
               
-              <div class="overflow-x-auto rounded-xl border border-slate-800">
+              <div class="overflow-x-auto table-scroll rounded-xl border border-slate-800">
                 <table class="w-full text-left text-xs md:text-sm text-slate-300">
                   <thead class="bg-slate-950 text-slate-400 text-xs uppercase tracking-wider border-b border-slate-800">
                     <tr>
@@ -924,7 +1060,7 @@
           </div>
 
           <div class="flex flex-wrap lg:flex-nowrap justify-between items-center w-full relative z-20 mb-4 mt-2 gap-4">
-            <div class="bg-slate-900 p-1.5 rounded-xl border border-slate-800 shadow-sm flex items-center shrink-0 w-max">
+            <div class="bg-slate-900 p-1.5 rounded-xl border border-slate-800 shadow-sm flex items-center shrink-0 w-max max-w-full overflow-x-auto table-scroll">
               <div class="px-3 py-1 flex items-center border-r border-slate-700">
                 <i class="ph-bold ph-flag-checkered text-orange-400 mr-2 text-base"></i>
                 <span class="text-xs font-semibold text-slate-300 mr-2">Meta:</span>
@@ -942,7 +1078,7 @@
             </div>
 
             <!-- Calendário Interativo e Gestão de Sessões -->
-            <div class="bg-slate-900 p-1.5 rounded-xl border border-slate-800 shadow-sm flex items-center flex-wrap gap-2 justify-center lg:justify-end w-full lg:w-auto">
+            <div class="bg-slate-900 p-1.5 rounded-xl border border-slate-800 shadow-sm flex items-center flex-wrap gap-2 justify-center lg:justify-end w-full lg:w-auto pb-12 md:pb-1.5">
               <div class="relative flex items-center shrink-0">
                 <div class="flex items-center border border-slate-700 rounded-xl shadow-sm bg-slate-950 overflow-hidden">
                   <button id="btn-date-toggle" class="pl-3 pr-2 py-1.5 bg-slate-900 text-blue-400 hover:text-blue-300 transition-colors" title="Abrir calendário e definir Data do Relatório">
@@ -967,6 +1103,12 @@
               <button type="button" id="btn-restore-backup" class="flex items-center text-sky-400 hover:bg-sky-500/10 px-2.5 py-1.5 rounded-lg font-bold text-xs transition-colors" title="Restaurar backup JSON do painel">
                 <i class="ph-bold ph-upload-simple mr-1.5 text-base"></i> Restaurar
               </button>
+              <button type="button" id="btn-export-backup" class="flex items-center text-emerald-400 hover:bg-emerald-500/10 px-2.5 py-1.5 rounded-lg font-bold text-xs transition-colors" title="Exportar backup JSON do painel">
+                <i class="ph-bold ph-download-simple mr-1.5 text-base"></i> Exportar backup
+              </button>
+              <button type="button" id="btn-share-backup" class="flex items-center text-indigo-400 hover:bg-indigo-500/10 px-2.5 py-1.5 rounded-lg font-bold text-xs transition-colors" title="Compartilhar backup JSON do painel">
+                <i class="ph-bold ph-share-network mr-1.5 text-base"></i> Compartilhar
+              </button>
               <input type="file" id="input-restore-backup" accept="application/json,.json" class="hidden">
               
               <div class="w-px h-6 bg-slate-700 hidden lg:block mx-1"></div>
@@ -976,6 +1118,7 @@
               </button>
             </div>
           </div>
+          <p id="aviso-dados-locais" class="text-[11px] text-slate-400 -mt-2 mb-2">Os dados deste painel ficam salvos somente neste navegador. Use Exportar backup ou Compartilhar para levar uma cópia.</p>
 
           <div id="section-dashboard" class="hidden space-y-6">
             
@@ -1122,7 +1265,7 @@
                   </h3>
                   <p class="text-xs text-slate-400 mb-4">Analisa se o servidor possui baixo volume por focar em atos complexos e detecta necessidades de treinamento.</p>
                   
-                  <div class="overflow-x-auto rounded-xl border border-slate-800 flex-1">
+                  <div class="overflow-x-auto table-scroll rounded-xl border border-slate-800 flex-1">
                     <table class="w-full text-left text-xs text-slate-300">
                       <thead class="bg-slate-950 text-slate-400 uppercase tracking-wider border-b border-slate-800 text-[9px]">
                         <tr>
@@ -1313,13 +1456,13 @@
       </div>
       
       <div class="p-3 bg-slate-800 border-b border-slate-700 flex flex-wrap gap-2 justify-between items-center shrink-0">
-        <input type="text" id="modal-proc-search" oninput="filterProcessModalList()" placeholder="Filtrar processos..." class="px-3 py-1.5 text-xs bg-slate-950 border border-slate-700 rounded-xl focus:outline-none flex-1 min-w-[200px]">
+        <input type="text" id="modal-proc-search" oninput="filterProcessModalList()" placeholder="Filtrar processos..." class="px-3 py-1.5 text-xs bg-slate-950 border border-slate-700 rounded-xl focus:outline-none flex-1 min-w-0 w-full sm:min-w-[200px]">
         <div class="flex items-center gap-2">
           <span id="modal-proc-badge-count" class="bg-emerald-500/10 text-emerald-400 text-xs font-bold px-3 py-1 rounded-xl border border-emerald-500/20">0 processos</span>
         </div>
       </div>
 
-      <div class="flex-1 overflow-y-auto custom-scrollbar p-0 bg-slate-950" id="modal-proc-table-container"></div>
+      <div class="flex-1 overflow-y-auto overflow-x-auto table-scroll custom-scrollbar p-0 bg-slate-950" id="modal-proc-table-container"></div>
 
       <div class="p-3 bg-slate-900 border-t border-slate-800 flex justify-between items-center shrink-0 text-xs text-slate-400">
         <span>Clique no processo para copiar e abrir no PJe.</span>
@@ -2395,7 +2538,7 @@
               ${CARGOS_SERVIDOR[servidor] ? htmlBotaoPlanilhaEquipe(servidor) : ''}
               ${!isZero ? `<button type="button" onclick="exportarProcessosServidor('${servidor}', event)" class="shrink-0 ml-1 text-emerald-400 hover:text-emerald-300 p-1.5 bg-emerald-500/10 hover:bg-emerald-500/20 rounded-md border border-emerald-500/20 transition-all shadow-sm flex items-center gap-1" title="Baixar Planilha de ${escapeHtml(rotuloServidor(servidor))} (Excel/Calc)"><i class="ph-bold ph-file-xls text-sm"></i></button>` : ''}
             </div>
-            <div class="hidden bg-slate-950 overflow-x-auto custom-scrollbar max-h-48">
+            <div class="hidden bg-slate-950 overflow-x-auto table-scroll custom-scrollbar max-h-48">
               ${isZero ? '<p class="p-4 text-xs text-slate-500 italic text-center">Nenhum processo.</p>' : `
                 <table class="w-full text-left text-xs">
                   <tbody class="divide-y divide-slate-800/60 font-sans">${rowsHtml}</tbody>
@@ -3098,6 +3241,39 @@
       return payload;
     }
 
+    async function compartilharOuBaixarBackup() {
+      const payload = await montarBackupPainel();
+      const filename = 'backup_painel_cumprimento_' + formatBackupStamp(new Date()) + '.json';
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8' });
+      const file = new File([blob], filename, { type: 'application/json' });
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        try {
+          await navigator.share({
+            files: [file],
+            title: 'Backup do painel',
+            text: 'Backup JSON do Painel Gestão Cumprimento de Sentença'
+          });
+          showToast('Backup compartilhado.', 'success');
+          return payload;
+        } catch (err) {
+          if (err && err.name === 'AbortError') {
+            showToast('Compartilhamento cancelado.', 'warning');
+            return payload;
+          }
+        }
+      }
+      downloadJson(filename, payload);
+      showToast('Backup JSON baixado.', 'success');
+      return payload;
+    }
+
+    function registrarServiceWorkerPainel() {
+      if (!('serviceWorker' in navigator)) return;
+      navigator.serviceWorker.register('./sw.js').catch((err) => {
+        console.warn('Service Worker não registrado.', err);
+      });
+    }
+
     async function apagarBancosIndexedDB() {
       const names = await listIndexedDBNames();
       if (localDB) {
@@ -3287,9 +3463,27 @@
       document.getElementById('btn-save-date')?.addEventListener('click', salvarSessaoAtual);
       document.getElementById('btn-backup-delete')?.addEventListener('click', excluirComBackup);
       document.getElementById('btn-clear-screen')?.addEventListener('click', limparMemoriaCachePainel);
+      document.getElementById('btn-export-backup')?.addEventListener('click', async () => {
+        try {
+          await baixarBackupPainel();
+          showToast('Backup JSON baixado.', 'success');
+        } catch (err) {
+          console.error(err);
+          showToast('Falha ao exportar o backup.', 'error');
+        }
+      });
+      document.getElementById('btn-share-backup')?.addEventListener('click', async () => {
+        try {
+          await compartilharOuBaixarBackup();
+        } catch (err) {
+          console.error(err);
+          showToast('Falha ao compartilhar o backup.', 'error');
+        }
+      });
       document.getElementById('btn-restore-backup')?.addEventListener('click', () => {
         document.getElementById('input-restore-backup')?.click();
       });
+      registrarServiceWorkerPainel();
       document.getElementById('input-restore-backup')?.addEventListener('change', (e) => {
         const file = e.target.files && e.target.files[0];
         e.target.value = '';

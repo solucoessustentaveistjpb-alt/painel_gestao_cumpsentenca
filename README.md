@@ -1,83 +1,49 @@
 # Painel Gestão Cumprimento de Sentença
 
-Painel estático de página única para apoiar o trabalho da 2ª Vara Especializada de Cumprimento de Sentença do TJPB. A aplicação abre no navegador e reúne consulta de processos, atalhos institucionais, gestão de produtividade e o manual de distribuição por subdígito.
+## Objetivo
 
-## Acesso
+Painel interno de página única da 2ª Vara Especializada de Cumprimento de Sentença do TJPB. Reúne consulta de processos por subdígito, atalhos do cartório, estação de minutas, gestão de produtividade e o manual de distribuição das equipes **EQUIPE NETO** e **EQUIPE JANAYNA**. Edilaerte permanece apenas como coordenador.
+
+## Publicação
 
 Versão publicada no GitHub Pages:
 
 https://solucoessustentaveistjpb-alt.github.io/painel_gestao_cumpsentenca/
 
-Abra o endereço no navegador. A página carrega bibliotecas externas de interface, planilhas e gráficos, então é necessário acesso à internet.
+## Como usar
 
-O painel inicia em uma tela de acesso. Depois de entrar, use o menu lateral no computador ou a barra inferior no celular.
+1. Abra o endereço no Chrome ou no Safari, no computador, tablet ou celular.
+2. Entre com o acesso já preenchido na tela inicial.
+3. No computador, use o menu lateral. No celular e no tablet em pé, use a barra inferior.
+4. Consulte um processo, importe o relatório do PJe na aba **Gestão de Produtividade** e exporte as planilhas das equipes quando precisar.
 
-## Principais funcionalidades
+O painel pode ser instalado como aplicativo (PWA) pelo menu do navegador, em **Instalar aplicativo** ou **Adicionar à Tela de Início**. Depois da primeira visita com internet, a casca do painel fica disponível offline.
 
-### Consulta de Processos
+## Onde os dados ficam salvos
 
-- **Busca individual:** informe o número CNJ. O painel extrai o subdígito (os dois dígitos imediatamente antes do primeiro hífen), indica a equipe e o servidor responsável.
-- **Busca em lote:** cole uma lista de números de processo e processe a distribuição. O resultado mostra processo, subdígito, servidor e equipe.
-
-### Balcão & Serviços
-
-Atalhos para portais usados no cartório, como ponto remoto, balcão virtual, ouvidoria, SEI, SAO/PJe, DJEN, DJE, DataJud e ferramentas de pesquisa. A mesma área permite baixar a planilha de cada equipe.
-
-### Estação IA do Cartório
-
-Área com modelos de minutas (decurso de prazo, ato ordinatório, trânsito em julgado e ofício requisitório) e um campo para redigir a instrução.
-
-### Gestão de Produtividade
-
-1. Cole o relatório do PJe ou importe planilha `.xlsx`, `.xls` ou `.csv`.
-2. Clique em **Analisar e Distribuir Processos**.
-3. Confira totais, erros e a distribuição por equipe e servidor.
-4. Defina a meta (5, 15, 30 ou 60 dias) e a data do relatório.
-5. Importe uma planilha mais recente para comparar quais processos avançaram ou continuam pendentes.
-6. Use as subabas **Visão Geral & Equipes**, **Diagnóstico de Gargalos** e **Alertas Proativos & Ação**.
-7. Exporte planilha Excel por servidor ou por equipe, e CSV da equipe.
-
-### Manual & Suporte
-
-Explica o cálculo do subdígito e apresenta a tabela de distribuição (00 a 99) organizada pelas duas equipes da vara.
-
-### Aparência
-
-O botão de tema alterna modo claro e modo escuro. A preferência fica salva no navegador.
-
-## Dados, backup e importação
-
-Os dados ficam no próprio navegador:
+Os dados de trabalho ficam **somente neste navegador**:
 
 - `localStorage`: tema e preferências de acessibilidade.
 - `IndexedDB` (`GestorCivelDB`): sessões de produtividade gravadas pelo botão **Salvar**.
 - `sessionStorage`: incluído no backup do painel.
 
-Cada navegador e cada computador guarda a própria cópia.
+Não há sincronização automática entre aparelhos. Para levar os dados a outro navegador:
 
-Na aba **Gestão de Produtividade**:
+- **Exportar backup** baixa um arquivo JSON.
+- **Compartilhar** usa o compartilhamento do aparelho quando disponível; se não houver, baixa o mesmo JSON.
+- **Restaurar** importa o JSON e substitui os dados atuais deste navegador.
+- **Excluir c/ backup** baixa o JSON e, após confirmação, apaga os dados salvos neste navegador.
+- **Limpar** apaga memória, armazenamento local e cache do painel e recarrega a página.
 
-- **Salvar:** grava a sessão da data selecionada no histórico local.
-- **Excluir c/ backup:** baixa um arquivo JSON com o estado do painel e, após confirmação, apaga os dados salvos neste navegador.
-- **Restaurar:** importa um backup JSON e substitui os dados atuais deste navegador.
-- **Limpar:** apaga memória, armazenamento local e cache do painel e recarrega a página.
-
-Guarde o arquivo JSON de backup em local seguro. Ele pode conter dados de trabalho do cartório.
-
-## Estrutura de arquivos
-
-| Arquivo | Função |
-| --- | --- |
-| `index.html` | Painel completo (interface, regras de distribuição e scripts) |
-| `README.md` | Esta documentação |
-| `.nojekyll` | Permite a publicação estática no GitHub Pages |
-| `.github/workflows/static.yml` | Publica o conteúdo do repositório no GitHub Pages |
+Guarde o arquivo JSON em local seguro. Ele pode conter dados de trabalho do cartório.
 
 ## Como atualizar
 
-1. Altere os arquivos no repositório.
-2. Abra um Pull Request para a branch `main`.
-3. Depois que as alterações forem mescladas na `main`, o GitHub Pages é atualizado automaticamente.
+1. Altere os arquivos deste repositório.
+2. Envie as alterações para a branch `main`.
+3. O GitHub Pages publica a nova versão automaticamente.
+
+Depois da atualização, abra o painel online uma vez para o Service Worker renovar o cache offline.
 
 A versão publicada continua em:
 
